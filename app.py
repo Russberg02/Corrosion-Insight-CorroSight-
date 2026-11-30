@@ -63,7 +63,7 @@ with tab_code:
             row["ERF"] = round(e, 2)
             row["Status"] = "Acceptable" if e < 1 else "Repair / reduce pressure"
         rows.append(row)
-    st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
     st.caption("ERF = operating pressure / (design factor x burst pressure); ERF < 1 is acceptable.")
 
     fig, ax = plt.subplots(figsize=(7, 3.2))
@@ -82,7 +82,7 @@ with tab_code:
         lr = g2.number_input("Length growth (mm/yr)", 0.0, 50.0, 1.0, 0.5)
         yrs = g3.number_input("Years", 1, 50, 10, 1)
         proj = pd.DataFrame(cc.growth_projection(D, t, d, L, smys, smts, p_op, dr, lr, yrs, df, sf))
-        st.dataframe(proj.round(2), use_container_width=True, hide_index=True)
+        st.dataframe(proj.round(2), width="stretch", hide_index=True)
         fig2, ax2 = plt.subplots(figsize=(7, 2.8))
         ax2.plot(proj["Year"], proj["ERF"], color=ACCENT, marker="o")
         ax2.axhline(1.0, color=WARNING, ls="--")
@@ -102,7 +102,7 @@ with tab_fe:
         "FE burst (MPa)": r.burst,
         "vs X60 (%)": round(cc.percent_vs_x60(r.case, r.grade), 1),
     } for r in cc.fe_table()])
-    st.dataframe(table, use_container_width=True, hide_index=True)
+    st.dataframe(table, width="stretch", hide_index=True)
 
     fig3, ax3 = plt.subplots(figsize=(8, 3.6))
     cases = list(cc.DEFECT_CASES)
@@ -124,7 +124,7 @@ with tab_fe:
         "Case": c, "Experimental (MPa)": cc.DEFECT_CASES[c]["experimental"],
         "FE (MPa)": cc.fe_result(c, "X60").burst,
         "Error (%)": round(cc.validation_error(c), 1),
-    } for c in cases]), use_container_width=True, hide_index=True)
+    } for c in cases]), width="stretch", hide_index=True)
 
 # ---------------------------------------------------------------- Compare tab
 with tab_cmp:
@@ -143,7 +143,7 @@ with tab_cmp:
             row[m] = round(p[m], 2)
         comp_rows.append(row)
     cdf = pd.DataFrame(comp_rows)
-    st.dataframe(cdf, use_container_width=True, hide_index=True)
+    st.dataframe(cdf, width="stretch", hide_index=True)
     fig4, ax4 = plt.subplots(figsize=(8, 3.6))
     ax4.plot(cdf["Grade"], cdf["FE (MPa)"], "k-o", lw=2.5, label="FE (ANSYS)")
     for m, col in zip(cdf.columns[2:], [SECONDARY, PRIMARY, ACCENT, WARNING]):
